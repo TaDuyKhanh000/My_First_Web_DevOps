@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dịch Vụ</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 60%;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        .online { color: green; }
+        .offline { color: red; }
+    </style>
+</head>
+<body>
+{% extends "layout.html" %}
+{% block title %}Dịch Vụ - DevOps{% endblock %}
+
+{% block content %}
+    <h1>Danh sách dịch vụ</h1>
+
+<table>
+    <tr>
+        <th>Tên dịch vụ</th>
+        <th>Port</th>
+        <th>Trạng thái</th>
+    </tr>
+
+    {% for s in services %}
+    <tr>
+        <td>
+            {% if s.status == "Offline" %}
+                <b>{{ s.ten }}</b>
+            {% else %}
+                {{ s.ten }}
+            {% endif %}
+        </td>
+
+        <td>{{ s.port }}</td>
+
+        <td class="{% if s.status == 'Online' %}online{% else %}offline{% endif %}">
+            {{ s.status }}
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+<p>Online: {{ online_count }}</p>
+
+
+<button onclick="window.location.href='/'">Quay lại trang chủ</button>
+{% endblock %}  
+</body>
+</html>

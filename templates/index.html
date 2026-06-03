@@ -1,0 +1,17 @@
+
+{% extends "layout.html" %}
+
+{% block title %}Trang Chủ - DevOps{% endblock %}
+
+{% block content %}
+    <h1>Chào mừng bro đến với Dashboard!</h1>
+    <p>Hệ thống đang sẵn sàng để vận hành.</p>
+<button onclick="alert('Bạn đã nhấn nút!')">Nhấn vào đây</button>
+<button onclick="window.location.href='/about'">Giới thiệu</button>
+<button onclick="window.location.href='/devops'">DevOps</button>
+<button onclick="window.location.href='/servers'">Servers</button>
+<button onclick="window.location.href='/services'">Services</button>
+<button onclick="window.location.href='/logs'">Logs</button>
+<button onclick="window.location.href='/read-file'">Read File</button>
+<button onclick="window.location.href='/write-file'">Write File</button>
+{% endblock %}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Servers - DevOps{% endblock %}</title>
+
+</head>
+<body>
+{% extends "layout.html" %}
+
+{% block content %}
+    <ul>
+    {% for s in servers %}
+        <li>
+            <b>{{ s.ten }}</b> - IP: {{ s.ip }} 
+            - Trạng thái: 
+            <span class="{% if s.status == 'Online' %}
+            online
+            {% else %}
+            offline
+            {% endif %}">
+                {{ s.status }}
+            </span>
+        </li>
+    {% endfor %}
+</ul>
+
+<style>
+.online { color: green; }
+.offline { color: red; }
+</style>
+<button onclick="window.location.href='/'">Quay lại trang chủ</button>
+{% endblock %}  
+</body>
+</html>

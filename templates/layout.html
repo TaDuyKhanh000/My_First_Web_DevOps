@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Hệ Thống DevOps{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">🏠 Trang chủ</a>
+        <a href="/services">🖥️ Dịch vụ</a>
+        <a href="/devops">⚙️ Quản trị</a>
+        <a href="/servers">🖧 Servers</a>
+        <a href="/about">👤 Giới thiệu</a>
+        <a href="/logs">📜 Logs</a>
+    </nav>
+
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <p>Bản quyền thuộc về DevOps tương lai - 2026</p>
+        <p>Liên hệ: devops@example.com</p>
+        <P>SĐT: 0342911xxx</P>
+    </footer>
+</body>
+</html>

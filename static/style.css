@@ -1,0 +1,66 @@
+/* Reset nhẹ */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: #f4f4f9;
+}
+
+/* Navbar */
+nav {
+    background: #2c3e50;
+    padding: 15px;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: #ecf0f1;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #1abc9c;
+}
+
+/* Content */
+.content {
+    padding: 30px;
+}
+
+/* Footer */
+footer {
+    background: #34495e;
+    color: #bdc3c7;
+    text-align: center;
+    padding: 5px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Table */
+table {
+    border-collapse: collapse;
+    width: 70%;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+tr:hover {
+    background-color: #f2f2f2;
+}
+
+/* Status */
+.online { color: green; }
+.offline { color: red; }
+.restarted { color: orange; }
+
+.success { color: green; }
+.error { color: red; }
+.warning { color: orange; }

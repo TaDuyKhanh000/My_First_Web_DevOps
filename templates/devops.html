@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% extends "layout.html" %}
+{% block content %}
+<h1>Trang DevOps</h1>
+<p>Đây là trang quản trị hệ thống</p>
+<p>Hệ thống : {{ trang_thai }}</p>
+<button onclick="window.location.href='/'">Quay lại trang chủ</button>
+
+<form method="POST">
+    <input type="text" name="temp" placeholder="Nhập nhiệt độ">
+    <button type="submit">Cập nhật nhiệt độ</button>
+</form>
+{% if temp is not none %}
+    {% if temp > 35 %}
+    <h2 style="color: red;">Cảnh báo: Server quá nóng ({{ temp }}°C)</h2>
+    {% else %}
+    <h2 style="color: green;">Nhiệt độ ổn định ({{ temp }}°C)</h2>
+    {% endif %}
+{% endif %}
+{% endblock %}
+</body>
+</html>

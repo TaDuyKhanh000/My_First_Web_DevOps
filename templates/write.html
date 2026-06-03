@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <h1>Ghi Nhật Ký Hệ Thống</h1>
+{% if message %}
+    <p class="{{ loai }}">{{ message }}</p>
+{% endif %}
+    <form method="POST" action="/write-file">
+        <textarea name="log_content" rows="4" cols="50" placeholder="Nhập sự kiện hệ thống..."></textarea><br><br>
+        <button type="submit">Lưu vào File</button>
+    </form>
+    
+    <hr>
+    <button onclick="window.location.href='/read-file'">Xem danh sách Log</button>
+    <button onclick="window.location.href='/'">Quay lại trang chủ</button>
+{% endblock %}

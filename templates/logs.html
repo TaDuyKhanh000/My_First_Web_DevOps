@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block title %}Logs - DevOps{% endblock %}
+
+{% block content %}
+<h1>Logs Hệ Thống</h1>
+
+<ul>
+{% for log in logs %}
+<li class="{% if 'restarted' in log.lower() %}
+            restarted
+            {% endif %}">
+        {{ log }}
+</li>
+{% endfor %}
+</ul>
+
+    <button onclick="window.location.href='/'">Quay lại trang chủ</button>
+{% endblock %}
